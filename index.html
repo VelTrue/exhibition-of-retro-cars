@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Золотая миля — фестиваль классических и ретро-автомобилей</title>
+<meta name="description" content="12–13 сентября 2026, Москва. Более 120 автомобилей пяти десятилетий, парад по центральной аллее, зона реставрации и живая музыка эпохи. Регистрация бесплатна.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23171B24%22/><text x=%2250%22 y=%2266%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23C9A961%22 font-family=%22Georgia,serif%22>З</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ Reusable SVG symbols (blueprint illustration language) ============ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="car-coupe" viewBox="0 0 400 160">
+      <g fill="none" stroke="var(--gold-500)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M16,118 C16,106 27,99 42,97 L72,95 C85,58 122,34 176,33 C220,32 254,41 268,58 L298,60 C328,61 349,73 357,92 L376,94 C387,95 392,102 392,110 C392,116 388,120 382,120 L360,120 C360,97 342,79 320,79 C298,79 280,97 280,120 L150,120 C150,97 132,79 110,79 C88,79 70,97 70,120 L30,120 C22,120 16,124 16,118 Z"/>
+        <line x1="72" y1="95" x2="72" y2="120" stroke-dasharray="2 4" opacity="0.5"/>
+        <line x1="298" y1="60" x2="298" y2="120" stroke-dasharray="2 4" opacity="0.5"/>
+      </g>
+      <circle cx="110" cy="122" r="24" fill="var(--navy-900)" stroke="var(--gold-500)" stroke-width="2.4"/>
+      <circle cx="110" cy="122" r="9" fill="none" stroke="var(--gold-500)" stroke-width="1.6"/>
+      <circle cx="320" cy="122" r="24" fill="var(--navy-900)" stroke="var(--gold-500)" stroke-width="2.4"/>
+      <circle cx="320" cy="122" r="9" fill="none" stroke="var(--gold-500)" stroke-width="1.6"/>
+      <g stroke="var(--gold-500)" stroke-width="1" opacity="0.45" font-family="JetBrains Mono, monospace">
+        <line x1="16" y1="140" x2="392" y2="140"/>
+        <line x1="16" y1="136" x2="16" y2="144"/>
+        <line x1="392" y1="136" x2="392" y2="144"/>
+        <text x="185" y="154" font-size="10" fill="var(--gold-500)" stroke="none">Ш.Б. 4,62 М</text>
+      </g>
+    </symbol>
+
+    <symbol id="car-roadster" viewBox="0 0 400 160">
+      <g fill="none" stroke="var(--gold-500)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14,120 C14,108 24,100 40,98 L66,96 C78,72 100,52 132,46 L150,72 C158,68 168,66 178,66 L300,64 C326,64 346,76 354,94 L374,96 C386,97 391,103 391,111 C391,117 387,121 381,121 L358,121 C358,99 340,81 318,81 C296,81 278,99 278,121 L150,121 C150,99 132,81 110,81 C88,81 70,99 70,121 L28,121 C20,121 14,126 14,120 Z"/>
+        <line x1="132" y1="46" x2="150" y2="72" stroke-dasharray="2 4" opacity="0.5"/>
+      </g>
+      <circle cx="110" cy="123" r="24" fill="var(--navy-900)" stroke="var(--gold-500)" stroke-width="2.4"/>
+      <circle cx="110" cy="123" r="9" fill="none" stroke="var(--gold-500)" stroke-width="1.6"/>
+      <circle cx="318" cy="123" r="24" fill="var(--navy-900)" stroke="var(--gold-500)" stroke-width="2.4"/>
+      <circle cx="318" cy="123" r="9" fill="none" stroke="var(--gold-500)" stroke-width="1.6"/>
+      <text x="185" y="154" font-size="10" fill="var(--gold-500)" stroke="none" font-family="JetBrains Mono, monospace" opacity="0.45">Ш.Б. 4,40 М</text>
+    </symbol>
+
+    <symbol id="icon-flag" viewBox="0 0 24 24"><g fill="none" stroke="var(--gold-500)" stroke-width="1.6"><path d="M5 3v18"/><path d="M5 4h13l-3 4 3 4H5"/></g></symbol>
+    <symbol id="icon-guide" viewBox="0 0 24 24"><g fill="none" stroke="var(--gold-500)" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 6-6 2 2-6z"/></g></symbol>
+    <symbol id="icon-wrench" viewBox="0 0 24 24"><path fill="none" stroke="var(--gold-500)" stroke-width="1.6" d="M14.7 6.3a4 4 0 00-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 005.4-5.4l-2.6 2.6-2-2z"/></symbol>
+    <symbol id="icon-kid" viewBox="0 0 24 24"><g fill="none" stroke="var(--gold-500)" stroke-width="1.6"><rect x="3" y="10" width="18" height="6" rx="2"/><circle cx="7.5" cy="18" r="2"/><circle cx="16.5" cy="18" r="2"/></g></symbol>
+    <symbol id="icon-tag" viewBox="0 0 24 24"><g fill="none" stroke="var(--gold-500)" stroke-width="1.6"><path d="M3 11l8-8 10 10-8 8z"/><circle cx="8.5" cy="8.5" r="1.5"/></g></symbol>
+    <symbol id="icon-note" viewBox="0 0 24 24"><g fill="none" stroke="var(--gold-500)" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></g></symbol>
+
+    <symbol id="dial" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="17" fill="none" stroke="var(--line-gold)" stroke-width="1.4"/>
+      <path d="M20 3 A17 17 0 0 1 34 27" fill="none" stroke="var(--gold-500)" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="20" cy="20" r="2" fill="var(--gold-500)"/>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 20 20"><g fill="none" stroke="var(--gold-500)" stroke-width="1.4"><rect x="3" y="4" width="14" height="13" rx="1.5"/><line x1="3" y1="8" x2="17" y2="8"/><line x1="6.5" y1="2" x2="6.5" y2="5.5"/><line x1="13.5" y1="2" x2="13.5" y2="5.5"/></g></symbol>
+    <symbol id="icon-pin" viewBox="0 0 20 20"><g fill="none" stroke="var(--gold-500)" stroke-width="1.4"><path d="M10 18s6-6.5 6-10.5A6 6 0 004 7.5C4 11.5 10 18 10 18z"/><circle cx="10" cy="7.5" r="2"/></g></symbol>
+    <symbol id="icon-ticket" viewBox="0 0 20 20"><g fill="none" stroke="var(--gold-500)" stroke-width="1.4"><path d="M2 8a2 2 0 000 4v3a1 1 0 001 1h14a1 1 0 001-1v-3a2 2 0 000-4V5a1 1 0 00-1-1H3a1 1 0 00-1 1z"/><line x1="8" y1="4" x2="8" y2="16" stroke-dasharray="1.6 1.6"/></g></symbol>
+    <symbol id="icon-car" viewBox="0 0 20 20"><g fill="none" stroke="var(--gold-500)" stroke-width="1.4"><path d="M2 13l1.5-5A2 2 0 015.4 6.5h9.2A2 2 0 0116.5 8l1.5 5"/><rect x="1.5" y="13" width="17" height="3" rx="1"/><circle cx="5.5" cy="16.3" r="1.4"/><circle cx="14.5" cy="16.3" r="1.4"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ============ Header ============ -->
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="#hero" class="logo">
+      ЗОЛОТАЯ МИЛЯ
+      <small>Фестиваль ретро-автомобилей</small>
+    </a>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="#about">О выставке</a>
+      <a href="#schedule">Программа</a>
+      <a href="#gallery">Экспонаты</a>
+      <a href="#tickets">Билеты</a>
+      <a href="#partners">Партнёрам</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="progress-gauge" aria-hidden="true">
+        <svg viewBox="0 0 34 34">
+          <circle class="track" cx="17" cy="17" r="14.5"/>
+          <circle class="fill" id="scroll-fill" cx="17" cy="17" r="14.5" stroke-dasharray="91.1" stroke-dashoffset="91.1"/>
+        </svg>
+      </div>
+      <button class="btn btn-primary" data-open-modal="register">Записаться</button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Меню" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ Hero ============ -->
+<section class="hero" id="hero">
+  <div class="hero-bg-grid" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy reveal">
+      <span class="hero-badge">Регистрация открыта</span>
+      <h1>ЗОЛОТАЯ<br>МИЛЯ</h1>
+      <span class="tagline-italic">Эпоха, которую можно потрогать</span>
+
+      <div class="hero-meta">
+        <span>📅 <strong>12–13 сентября 2026</strong></span>
+        <span>📍 <strong>Москва, парк «Музеон»</strong></span>
+        <span>🚗 <strong>120+ автомобилей</strong></span>
+      </div>
+
+      <div class="hero-cta">
+        <button class="btn btn-primary" data-open-modal="register">Записаться на выставку</button>
+        <a href="#schedule" class="btn btn-outline">Смотреть программу ↓</a>
+      </div>
+    </div>
+
+    <div class="hero-art reveal">
+      <img src="images/dodge-charger-1970.jpg" alt="Dodge Charger 1970 года — один из автомобилей выставки «Золотая миля»" loading="eager">
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="facts-strip">
+      <div class="facts-grid">
+        <div class="fact-tile">
+          <span class="fact-dial"><svg viewBox="0 0 40 40"><use href="#dial"/><use href="#icon-calendar" x="11" y="11" width="18" height="18"/></svg></span>
+          <span><span class="fact-label">Когда</span><span class="fact-value">12–13 сентября, 11:00–20:00</span></span>
+        </div>
+        <div class="fact-tile">
+          <span class="fact-dial"><svg viewBox="0 0 40 40"><use href="#dial"/><use href="#icon-pin" x="11" y="11" width="18" height="18"/></svg></span>
+          <span><span class="fact-label">Где</span><span class="fact-value">Москва, парк «Музеон»</span></span>
+        </div>
+        <div class="fact-tile">
+          <span class="fact-dial"><svg viewBox="0 0 40 40"><use href="#dial"/><use href="#icon-ticket" x="11" y="11" width="18" height="18"/></svg></span>
+          <span><span class="fact-label">Билет</span><span class="fact-value">от 500 ₽ · дети до 12 бесплатно</span></span>
+        </div>
+        <div class="fact-tile">
+          <span class="fact-dial"><svg viewBox="0 0 40 40"><use href="#dial"/><use href="#icon-car" x="11" y="11" width="18" height="18"/></svg></span>
+          <span><span class="fact-label">Масштаб</span><span class="fact-value">120+ авто, 15 эпох</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 · О выставке ============ -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-copy reveal">
+      <span class="mile-marker"><b>Миля 01</b><span class="of">/ 12 — О выставке</span></span>
+      <h2>Не музей за стеклом.<br>Живая история на ходу</h2>
+      <p>«Золотая миля» — фестиваль автомобилей, на которых ещё вчера ездили по этим же улицам. Здесь можно подойти вплотную, услышать звук оригинального мотора, поговорить с владельцем, который восстанавливал машину своими руками пять лет.</p>
+      <p>Мы не показываем экспонаты — мы показываем истории людей, которые сохранили эпоху для тех, кто её не застал.</p>
+      <div class="stat-line">
+        <div><b>6 400</b><span>гостей в 2025 году</span></div>
+        <div><b>40+</b><span>частных коллекционеров</span></div>
+        <div><b>6</b><span>клубов классического автоспорта</span></div>
+      </div>
+    </div>
+    <div class="about-art reveal" aria-hidden="true">
+      <svg viewBox="0 0 400 160"><use href="#car-roadster"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 · Что входит в билет ============ -->
+<section id="included">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mile-marker"><b>Миля 02</b><span class="of">/ 12 — Программа впечатлений</span></span>
+      <h2>Что вас ждёт</h2>
+    </div>
+    <div class="included-grid">
+      <div class="included-card reveal"><span class="included-num">01</span><svg width="26" height="26"><use href="#icon-flag"/></svg><h3>Парад ретро-автомобилей</h3><p>Колонна из 30+ машин проезжает по центральной аллее в 15:00 каждый день.</p></div>
+      <div class="included-card reveal"><span class="included-num">02</span><svg width="26" height="26"><use href="#icon-guide"/></svg><h3>Экспертные экскурсии</h3><p>Гид-историк проводит группы каждый час, рассказывает про каждую эпоху.</p></div>
+      <div class="included-card reveal"><span class="included-num">03</span><svg width="26" height="26"><use href="#icon-wrench"/></svg><h3>Зона реставрации</h3><p>Мастера показывают вживую, как восстанавливают кузов и салон.</p></div>
+      <div class="included-card reveal"><span class="included-num">04</span><svg width="26" height="26"><use href="#icon-kid"/></svg><h3>Детская программа</h3><p>Мини-автодром на педальных машинках, мастер-класс по раскраске моделек.</p></div>
+      <div class="included-card reveal"><span class="included-num">05</span><svg width="26" height="26"><use href="#icon-tag"/></svg><h3>Рынок автостарины</h3><p>Запчасти, литература, значки, модели от частных продавцов.</p></div>
+      <div class="included-card reveal"><span class="included-num">06</span><svg width="26" height="26"><use href="#icon-note"/></svg><h3>Живая музыка эпохи</h3><p>Джаз и рок-н-ролл 1950–60-х на летней сцене.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 · Программа по часам ============ -->
+<section id="schedule">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mile-marker"><b>Миля 03</b><span class="of">/ 12 — Расписание</span></span>
+      <h2>Программа по часам</h2>
+    </div>
+
+    <div class="tabs reveal" role="tablist">
+      <button class="tab-btn is-active" data-tab="day1" role="tab" aria-selected="true">День 1 · 12 сентября</button>
+      <button class="tab-btn" data-tab="day2" role="tab" aria-selected="false">День 2 · 13 сентября</button>
+    </div>
+
+    <div class="tab-panel is-active reveal" data-panel="day1">
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-time">11:00</div><div class="timeline-text">Открытие ворот, свободный осмотр экспозиции</div></div>
+        <div class="timeline-item"><div class="timeline-time">12:00</div><div class="timeline-text">Экскурсия «Автомобили довоенной эпохи»</div></div>
+        <div class="timeline-item"><div class="timeline-time">14:00</div><div class="timeline-text">Мастер-класс по реставрации хрома</div></div>
+        <div class="timeline-item"><div class="timeline-time">15:00</div><div class="timeline-text">Парад ретро-автомобилей по центральной аллее</div></div>
+        <div class="timeline-item"><div class="timeline-time">16:30</div><div class="timeline-text">Встреча с коллекционером: история одной находки</div></div>
+        <div class="timeline-item"><div class="timeline-time">18:00</div><div class="timeline-text">Живая музыка на летней сцене</div></div>
+        <div class="timeline-item"><div class="timeline-time">20:00</div><div class="timeline-text">Закрытие</div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="day2">
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-time">11:00</div><div class="timeline-text">Открытие ворот, свободный осмотр экспозиции</div></div>
+        <div class="timeline-item"><div class="timeline-time">12:30</div><div class="timeline-text">Экскурсия «Спорткары и рекорды скорости»</div></div>
+        <div class="timeline-item"><div class="timeline-time">13:30</div><div class="timeline-text">Конкурс детских рисунков «Моя мечта на колёсах»</div></div>
+        <div class="timeline-item"><div class="timeline-time">15:00</div><div class="timeline-text">Парад ретро-автомобилей по центральной аллее</div></div>
+        <div class="timeline-item"><div class="timeline-time">16:00</div><div class="timeline-text">Награждение экспонентов: приз зрительских симпатий</div></div>
+        <div class="timeline-item"><div class="timeline-time">18:30</div><div class="timeline-text">Живая музыка на летней сцене</div></div>
+        <div class="timeline-item"><div class="timeline-time">20:00</div><div class="timeline-text">Закрытие фестиваля</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 · Экспонаты ============ -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-controls">
+      <div class="section-head reveal" style="margin-bottom:0">
+        <span class="mile-marker"><b>Миля 04</b><span class="of">/ 12 — Экспонаты</span></span>
+        <h2>120+ автомобилей пяти десятилетий</h2>
+        <p class="lede">От довоенной классики до икон 1980-х — каждый со своей историей.</p>
+      </div>
+      <div class="era-filters reveal" role="tablist" aria-label="Фильтр по эпохе">
+        <button class="era-btn is-active" data-era="all">Все</button>
+        <button class="era-btn" data-era="1940">1930–40-е</button>
+        <button class="era-btn" data-era="1960">1950–60-е</button>
+        <button class="era-btn" data-era="1970">1970-е</button>
+        <button class="era-btn" data-era="1980">1980-е</button>
+      </div>
+    </div>
+
+    <div class="exhibit-grid" id="exhibit-grid">
+
+      <article class="exhibit-card reveal" data-era="1940"
+        data-name="ГАЗ-М1 «Эмка»" data-meta="1938 год · Седан"
+        data-story="Служебный автомобиль инженера авиазавода — сохранился в семье с 1951 года, восстановлен по оригинальным чертежам."
+        data-img="images/gaz-m1.jpg">
+        <div class="exhibit-art"><img src="images/gaz-m1.jpg" alt="ГАЗ-М1 «Эмка», 1938 год" loading="lazy"></div>
+        <div class="exhibit-body">
+          <h3>ГАЗ-М1 «Эмка»</h3>
+          <div class="exhibit-meta">1938 · Седан</div>
+          <p class="exhibit-story">Служебный автомобиль инженера авиазавода, в семье с 1951 года.</p>
+          <span class="btn-text exhibit-more">Подробнее →</span>
+        </div>
+      </article>
+
+      <article class="exhibit-card reveal" data-era="1940"
+        data-name="Москвич-400" data-meta="1947 год · Седан"
+        data-story="Один из первых Москвичей послевоенного выпуска, куплен на заводе первым владельцем — фронтовиком."
+        data-img="images/moskvich-400.jpg">
+        <div class="exhibit-art"><img src="images/moskvich-400.jpg" alt="Москвич-400, 1947 год" loading="lazy"></div>
+        <div class="exhibit-body">
+          <h3>Москвич-400</h3>
+          <div class="exhibit-meta">1947 · Седан</div>
+          <p class="exhibit-story">Один из первых Москвичей послевоенного выпуска.</p>
+          <span class="btn-text exhibit-more">Подробнее →</span>
+        </div>
+      </article>
+
+      <article class="exhibit-card reveal" data-era="1960"
+        data-name="ГАЗ-21 «Волга»" data-meta="1962 год · Седан"
+        data-story="Машина инженера, которую он купил на первую премию за рационализаторское предложение."
+        data-img="images/gaz-21.jpg">
+        <div class="exhibit-art"><img src="images/gaz-21.jpg" alt="ГАЗ-21 «Волга», 1962 год" loading="lazy"></div>
+        <div class="exhibit-body">
+          <h3>ГАЗ-21 «Волга»</h3>
+          <div class="exhibit-meta">1962 · Седан</div>
+          <p class="exhibit-story">Машина, купленная на премию за рацпредложение.</p>
+          <span class="btn-text exhibit-more">Подробнее →</span>
+        </div>
+      </article>
+
+      <article class="exhibit-card reveal" data-era="1960"
+        data-name="ГАЗ-М20 «Победа»" data-meta="1955 год · Седан"
+        data-story="Первый в СССР серийный автомобиль с несущим кузовом — этот экземпляр проехал по стране более 300 000 км."
+        data-img="images/gaz-m20-pobeda.jpg">
+        <div class="exhibit-art"><img src="images/gaz-m20-pobeda.jpg" alt="ГАЗ-М20 «Победа», 1955 год" loading="lazy"></div>
+        <div class="exhibit-body">
+          <h3>ГАЗ-М20 «Победа»</h3>
+          <div class="exhibit-meta">1955 · Седан</div>
+          <p class="exhibit-story">Проехал по стране более 300 000 км.</p>
+          <span class="btn-text exhibit-more">Подробнее →</span>
+        </div>
+      </article>
+
+      <article class="exhibit-card reveal" data-era="1960"
+        data-name="Mercedes-Benz 190SL" data-meta="1959 год · Родстер"
+        data-story="Привезён частным образом через Финляндию в 1970-х, младший брат легендарного 300SL с этой же выставки."
+        data-img="images/mercedes-190sl.jpg">
+        <div class="exhibit-art"><img src="images/mercedes-190sl.jpg" alt="Mercedes-Benz 190SL, 1959 год" loading="lazy"></div>
+        <div class="exhibit-body">
+          <h3>Mercedes-Benz 190SL</h3>
+          <div class="exhibit-meta">1959 · Родстер</div>
+          <p class="exhibit-story">Привезён частным образом через Финляндию.</p>
+          <span class="btn-text exhibit-more">Подробнее →</span>
+        </div>
+      </article>
+
+      <article class="exhibit-card reveal" data-era="1970"
+        data-name="ВАЗ-2101 «Копейка»" data-meta="1972 год · Седан"
+        data-story="Первый ВАЗ, сошедший с конвейера в Тольятти — экземпляр с полным комплектом оригинальных документов и инструмента."
+        data-img="images/vaz-2101.jpg">
+        <div class="exhibit-art"><img src="images/vaz-2101.jpg" alt="ВАЗ-2101 «Копейка», 1972 год" loading="lazy"></div>
+        <div class="exhibit-body">
+          <h3>ВАЗ-2101 «Копейка»</h3>
+          <div class="exhibit-meta">1972 · Седан</div>
+          <p class="exhibit-story">С полным комплектом оригинальных документов.</p>
+          <span class="btn-text exhibit-more">Подробнее →</span>
+        </div>
+      </article>
+
+      <article class="exhibit-card reveal" data-era="1970"
+        data-name="Ford Mustang Mach 1" data-meta="1973 год · Купе"
+        data-story="Куплен в США и ввезён в 1990-х — до сих пор на оригинальном двигателе V8, ни разу не переваривался кузов."
+        data-img="images/ford-mustang-mach1.jpg">
+        <div class="exhibit-art"><img src="images/ford-mustang-mach1.jpg" alt="Ford Mustang Mach 1, 1973 год" loading="lazy"></div>
+        <div class="exhibit-body">
+          <h3>Ford Mustang Mach 1</h3>
+          <div class="exhibit-meta">1973 · Купе</div>
+          <p class="exhibit-story">До сих пор на оригинальном двигателе V8.</p>
+          <span class="btn-text exhibit-more">Подробнее →</span>
+        </div>
+      </article>
+
+      <article class="exhibit-card reveal" data-era="1980"
+        data-name="Москвич-2140" data-meta="1981 год · Седан"
+        data-story="Хранился в гараже без пробега 12 лет — на выставке впервые после полной консервации."
+        data-img="images/moskvich-2140.jpg">
+        <div class="exhibit-art"><img src="images/moskvich-2140.jpg" alt="Москвич-2140, 1981 год" loading="lazy"></div>
+        <div class="exhibit-body">
+          <h3>Москвич-2140</h3>
+          <div class="exhibit-meta">1981 · Седан</div>
+          <p class="exhibit-story">Хранился в гараже без пробега 12 лет.</p>
+          <span class="btn-text exhibit-more">Подробнее →</span>
+        </div>
+      </article>
+
+      <article class="exhibit-card reveal" data-era="1980"
+        data-name="Toyota Celica Supra" data-meta="1984 год · Купе"
+        data-story="Один из немногих правильно растаможенных экземпляров того времени — оригинальный салон, ни одной замены обивки."
+        data-img="images/toyota-celica-supra.jpg">
+        <div class="exhibit-art"><img src="images/toyota-celica-supra.jpg" alt="Toyota Celica Supra, 1984 год" loading="lazy"></div>
+        <div class="exhibit-body">
+          <h3>Toyota Celica Supra</h3>
+          <div class="exhibit-meta">1984 · Купе</div>
+          <p class="exhibit-story">Оригинальный салон, ни одной замены обивки.</p>
+          <span class="btn-text exhibit-more">Подробнее →</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 · Экспонат недели ============ -->
+<section id="spotlight">
+  <div class="container spotlight">
+    <div class="spotlight-art reveal">
+      <img src="images/mercedes-300sl-gullwing.jpg" alt="Mercedes-Benz 300 SL «Крыло чайки», 1955 год, с открытыми дверями-крыльями">
+    </div>
+    <div class="spotlight-copy reveal">
+      <span class="mile-marker"><b>Миля 05</b><span class="of">/ 12 — Экспонат недели</span></span>
+      <h2 style="margin-bottom:18px">Машина, ради которой стоит приехать</h2>
+      <h3>Mercedes-Benz 300 SL «Крыло чайки», 1955</h3>
+      <p>Один из 29 автомобилей этой модели, ввезённых в СССР в частном порядке до 1991 года. Владелец нашёл машину в гараже под Ярославлем в 2003 году и потратил 11 лет на восстановление оригинального двигателя.</p>
+      <a href="#gallery" class="btn btn-outline">Смотреть все экспонаты →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 · Участвовать со своим авто ============ -->
+<section id="exhibitor">
+  <div class="container exhibitor-block">
+    <div class="reveal">
+      <span class="mile-marker"><b>Миля 06</b><span class="of">/ 12 — Для владельцев</span></span>
+      <h2>У вас есть машина,<br>достойная показа?</h2>
+      <p class="lede">Мы принимаем заявки от частных владельцев ретро- и классических автомобилей 1920–1990-х годов выпуска. Экспертная комиссия отбирает автомобили по состоянию и исторической ценности — участие для владельцев бесплатное.</p>
+      <ul class="exhibitor-conditions">
+        <li>Автомобиль выпущен до 1995 года</li>
+        <li>Оригинальный или качественно восстановленный кузов</li>
+        <li>Заявки принимаются до 20 августа 2026</li>
+      </ul>
+    </div>
+
+    <form class="reveal" id="form-exhibitor" novalidate>
+      <div class="form-grid">
+        <div class="full">
+          <label class="form-label" for="ex-name">Имя владельца</label>
+          <input class="field-input" id="ex-name" name="name" type="text" placeholder="Как к вам обращаться" required>
+        </div>
+        <div>
+          <label class="form-label" for="ex-contact">Телефон или email</label>
+          <input class="field-input" id="ex-contact" name="contact" type="text" placeholder="+7 или почта" required>
+        </div>
+        <div>
+          <label class="form-label" for="ex-car">Марка и модель</label>
+          <input class="field-input" id="ex-car" name="car" type="text" placeholder="Например, ГАЗ-21" required>
+        </div>
+        <div>
+          <label class="form-label" for="ex-year">Год выпуска</label>
+          <input class="field-input" id="ex-year" name="year" type="text" placeholder="Например, 1962">
+        </div>
+        <div class="full">
+          <label class="form-label" for="ex-story">История машины (необязательно)</label>
+          <textarea class="field-input" id="ex-story" name="story" placeholder="Коротко — что делает вашу машину особенной"></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top:20px">Подать заявку на участие</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ 07 · Билеты ============ -->
+<section id="tickets">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mile-marker"><b>Миля 07</b><span class="of">/ 12 — Билеты</span></span>
+      <h2>Билеты</h2>
+      <p class="lede">Оплата — на входе, наличными или картой. Регистрация онлайн бесплатна и гарантирует вам место без очереди.</p>
+    </div>
+
+    <div class="ticket-grid">
+      <div class="ticket-card is-featured reveal">
+        <span class="ticket-flag">Осталось 47 мест</span>
+        <span class="ticket-name">Ранняя регистрация</span>
+        <div class="ticket-price">500 ₽<span> на входе</span></div>
+        <div class="ticket-old">вместо 700 ₽</div>
+        <ul class="ticket-includes">
+          <li>Вход в оба дня фестиваля</li>
+          <li>Печатная брошюра-гид</li>
+          <li>Только первые 200 регистраций</li>
+        </ul>
+        <button class="btn btn-primary btn-block" data-open-modal="register" data-tariff="Ранняя регистрация">Зарегистрироваться</button>
+      </div>
+
+      <div class="ticket-card reveal">
+        <span class="ticket-name">Стандартный вход</span>
+        <div class="ticket-price">700 ₽<span> на входе</span></div>
+        <div class="ticket-old">&nbsp;</div>
+        <ul class="ticket-includes">
+          <li>Вход в выбранный день</li>
+          <li>Доступ ко всей программе дня</li>
+          <li>Без ограничения по количеству</li>
+        </ul>
+        <button class="btn btn-outline btn-block" data-open-modal="register" data-tariff="Стандартный вход">Зарегистрироваться</button>
+      </div>
+
+      <div class="ticket-card reveal">
+        <span class="ticket-name">Семейный</span>
+        <div class="ticket-price">1500 ₽<span> на входе</span></div>
+        <div class="ticket-old">2 взрослых + 2 детей</div>
+        <ul class="ticket-includes">
+          <li>Вход в выбранный день, вся семья</li>
+          <li>Приоритет в детской программе</li>
+          <li>Дети до 12 лет — бесплатно</li>
+        </ul>
+        <button class="btn btn-outline btn-block" data-open-modal="register" data-tariff="Семейный">Зарегистрироваться</button>
+      </div>
+    </div>
+
+    <p class="ticket-footnote">Дети до 12 лет — бесплатно. Оплата принимается на входе наличными и картой.</p>
+  </div>
+</section>
+
+<!-- ============ 08 · Отзывы ============ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mile-marker"><b>Миля 08</b><span class="of">/ 12 — Отзывы</span></span>
+      <h2>Что говорят те, кто уже был</h2>
+    </div>
+
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal">
+        <p class="testimonial-quote">«Привёл сына — он час не мог оторваться от Победы, точно такой же, как у деда».</p>
+        <div class="testimonial-author">Игорь, 47 лет · Москва</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <p class="testimonial-quote">«Впервые попала на такую выставку — не ожидала, что можно так близко и так долго разговаривать с владельцами».</p>
+        <div class="testimonial-author">Марина, 34 года · Химки</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <p class="testimonial-quote">«Приезжаю третий год подряд. Парад по аллее в 15:00 — то, ради чего стоит успеть к этому времени».</p>
+        <div class="testimonial-author">Сергей, 58 лет · Москва</div>
+      </div>
+    </div>
+
+    <div class="ugc-strip reveal" aria-hidden="true">
+      <div class="ugc-tile"><svg viewBox="0 0 400 160"><use href="#car-coupe"/></svg></div>
+      <div class="ugc-tile"><svg viewBox="0 0 400 160"><use href="#car-roadster"/></svg></div>
+      <div class="ugc-tile"><svg viewBox="0 0 400 160"><use href="#car-coupe"/></svg></div>
+      <div class="ugc-tile"><svg viewBox="0 0 400 160"><use href="#car-roadster"/></svg></div>
+      <div class="ugc-tile"><svg viewBox="0 0 400 160"><use href="#car-coupe"/></svg></div>
+      <div class="ugc-tile"><svg viewBox="0 0 400 160"><use href="#car-roadster"/></svg></div>
+    </div>
+    <p class="ugc-caption reveal">#ЗолотаяМиляФест — отмечайте свои фото</p>
+  </div>
+</section>
+
+<!-- ============ 09 · Партнёрам ============ -->
+<section id="partners">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mile-marker"><b>Миля 09</b><span class="of">/ 12 — Партнёрам</span></span>
+      <h2>Станьте частью «Золотой мили»</h2>
+      <p class="lede">Ваш бренд — рядом с автомобилями, которые люди фотографируют, обсуждают и показывают друзьям. В 2025 году выставку посетили 6 400 человек, публикации собрали более 40 000 просмотров в соцсетях.</p>
+    </div>
+
+    <div class="partner-grid">
+      <div class="partner-card reveal">
+        <span class="partner-tier">Бронза</span>
+        <div class="partner-price">от 30 000 ₽</div>
+        <ul><li>Логотип на сайте и афише</li><li>Упоминание в анонсе на площадке</li></ul>
+      </div>
+      <div class="partner-card reveal">
+        <span class="partner-tier">Серебро</span>
+        <div class="partner-price">от 80 000 ₽</div>
+        <ul><li>Всё из пакета «Бронза»</li><li>Упоминание в рассылке и соцсетях</li><li>Баннер на территории выставки</li></ul>
+      </div>
+      <div class="partner-card is-gold reveal">
+        <span class="partner-tier">Золото</span>
+        <div class="partner-price">по запросу</div>
+        <ul><li>Всё из пакета «Серебро»</li><li>Брендированная зона на территории</li><li>Интеграция в программу дня</li></ul>
+      </div>
+    </div>
+
+    <form class="partner-form-wrap reveal" id="form-partner" novalidate>
+      <div class="form-grid">
+        <div>
+          <label class="form-label" for="pt-name">Имя и должность</label>
+          <input class="field-input" id="pt-name" name="name" type="text" placeholder="Имя, должность" required>
+        </div>
+        <div>
+          <label class="form-label" for="pt-company">Компания</label>
+          <input class="field-input" id="pt-company" name="company" type="text" placeholder="Название компании" required>
+        </div>
+        <div>
+          <label class="form-label" for="pt-contact">Телефон или email</label>
+          <input class="field-input" id="pt-contact" name="contact" type="text" placeholder="+7 или почта" required>
+        </div>
+        <div>
+          <label class="form-label" for="pt-tier">Какой пакет интересует</label>
+          <input class="field-input" id="pt-tier" name="tier" type="text" placeholder="Бронза / Серебро / Золото">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="margin-top:20px">Стать партнёром</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ 10 · FAQ ============ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mile-marker"><b>Миля 10</b><span class="of">/ 12 — Вопросы</span></span>
+      <h2>Частые вопросы</h2>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q"><span>Можно ли приехать на своей машине и просто припарковаться рядом?</span><span class="icon">+</span></button>
+        <div class="faq-a"><p>Да, отдельная зона парковки классических автомобилей у главного входа.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Есть ли скидка или бесплатный вход для детей?</span><span class="icon">+</span></button>
+        <div class="faq-a"><p>Дети до 12 лет проходят бесплатно.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Можно ли фотографировать и снимать видео?</span><span class="icon">+</span></button>
+        <div class="faq-a"><p>Да, свободно, кроме зоны реставрации, где съёмку нужно согласовать с мастером.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Что если пойдёт дождь?</span><span class="icon">+</span></button>
+        <div class="faq-a"><p>Выставка проходит в любую погоду, часть экспозиции находится под навесами.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Есть ли доступ для маломобильных посетителей?</span><span class="icon">+</span></button>
+        <div class="faq-a"><p>Да, все зоны выставки без ступеней, есть отдельные санитарные зоны.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Как вернуть билет, если планы изменились?</span><span class="icon">+</span></button>
+        <div class="faq-a"><p>Регистрация бесплатна и не требует возврата; при отмене события все, кто зарегистрировался, получают уведомление на email.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Можно ли выставить свою машину?</span><span class="icon">+</span></button>
+        <div class="faq-a"><p>Да, заполните заявку в разделе «Участвовать со своим авто» выше — комиссия ответит в течение 5 дней.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 · Рассылка ============ -->
+<section id="newsletter">
+  <div class="container">
+    <div class="newsletter-box reveal">
+      <div class="newsletter-copy">
+        <span class="mile-marker" style="margin-bottom:14px"><b>Миля 11</b><span class="of">/ 12 — Рассылка</span></span>
+        <h2 style="font-size:28px">Не пропустите следующую выставку</h2>
+        <p class="lede" style="margin-top:10px">Раз в месяц — истории об автомобилях-участниках, даты будущих выставок и билеты по цене ранней регистрации раньше всех.</p>
+      </div>
+      <form class="newsletter-form" id="form-newsletter" novalidate>
+        <input class="field-input" type="email" name="email" placeholder="Ваш email" required aria-label="Email для рассылки">
+        <button type="submit" class="btn btn-primary">Подписаться</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 · Как добраться ============ -->
+<section id="contacts">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="mile-marker"><b>Миля 12</b><span class="of">/ 12 — Финиш</span></span>
+      <h2>Как добраться</h2>
+    </div>
+
+    <div class="map-grid">
+      <div class="map-frame reveal" aria-hidden="true">
+        <div class="hero-bg-grid"></div>
+        <div class="map-pin">
+          <svg viewBox="0 0 20 20"><use href="#icon-pin"/></svg>
+        </div>
+      </div>
+
+      <dl class="contact-list reveal">
+        <dt>Адрес</dt>
+        <dd>Москва, парк «Музеон», Крымский Вал, 2</dd>
+        <dt>Ближайшее метро</dt>
+        <dd>Октябрьская, Парк культуры</dd>
+        <dt>Парковка</dt>
+        <dd>Обычная и отдельная зона для классических автомобилей у главного входа</dd>
+        <dt>Телефон</dt>
+        <dd><a href="tel:+74951234567">+7 (495) 123-45-67</a></dd>
+        <dt>Telegram</dt>
+        <dd><a href="#">@zolotaya_milya</a></dd>
+        <dt>Email</dt>
+        <dd><a href="mailto:info@zolotaya-milya.ru">info@zolotaya-milya.ru</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Footer ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">ЗОЛОТАЯ МИЛЯ</div>
+        <p>Фестиваль классических и ретро-автомобилей. Москва, ежегодно в сентябре.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram" style="font-family:var(--font-mono);font-size:11px">IG</a>
+          <a href="#" aria-label="Telegram" style="font-family:var(--font-mono);font-size:11px">TG</a>
+          <a href="#" aria-label="VK" style="font-family:var(--font-mono);font-size:11px">VK</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="#about">О выставке</a></li>
+          <li><a href="#schedule">Программа</a></li>
+          <li><a href="#gallery">Экспонаты</a></li>
+          <li><a href="#tickets">Билеты</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Участие</h4>
+        <ul>
+          <li><a href="#exhibitor">Выставить свой авто</a></li>
+          <li><a href="#partners">Партнёрам</a></li>
+          <li><a href="#faq">Частые вопросы</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Организатор</h4>
+        <ul>
+          <li>ООО «Ретро Ивентс»</li>
+          <li>ИНН 7712345678</li>
+          <li>Москва, Крымский Вал, 2</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Золотая миля. Все права защищены.</span>
+      <span><a href="#">Политика конфиденциальности</a> · <a href="images/CREDITS.md">Источники фото</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ Modal: регистрация ============ -->
+<div class="modal-overlay" id="modal-register">
+  <div class="modal-box">
+    <button class="modal-close" data-close-modal aria-label="Закрыть">✕</button>
+    <span class="mile-marker" style="margin-bottom:10px"><b>Регистрация</b></span>
+    <h3 style="font-size:26px;margin-bottom:6px">Записаться на выставку</h3>
+    <p class="lede" style="margin-bottom:24px" id="modal-register-tariff">Тариф: Стандартный вход</p>
+    <form id="form-register" novalidate>
+      <div class="form-grid">
+        <div class="full">
+          <label class="form-label" for="rg-name">Имя</label>
+          <input class="field-input" id="rg-name" name="name" type="text" placeholder="Как к вам обращаться" required>
+        </div>
+        <div>
+          <label class="form-label" for="rg-contact">Телефон или email</label>
+          <input class="field-input" id="rg-contact" name="contact" type="text" placeholder="+7 или почта" required>
+        </div>
+        <div>
+          <label class="form-label" for="rg-guests">Количество гостей</label>
+          <select class="field-input" id="rg-guests" name="guests">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+          </select>
+        </div>
+      </div>
+      <label class="form-consent"><input type="checkbox" required>Согласен(а) на обработку персональных данных</label>
+      <button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ Modal: карточка экспоната ============ -->
+<div class="modal-overlay" id="modal-exhibit">
+  <div class="modal-box">
+    <button class="modal-close" data-close-modal aria-label="Закрыть">✕</button>
+    <img id="modal-exhibit-art" class="modal-exhibit-img" src="images/gaz-m1.jpg" alt="">
+    <span class="mile-marker" id="modal-exhibit-meta" style="margin-bottom:8px"><b>1962</b><span class="of">· Седан</span></span>
+    <h3 id="modal-exhibit-name" style="font-size:26px;margin-bottom:14px">Название</h3>
+    <p class="lede" id="modal-exhibit-story">История экспоната.</p>
+  </div>
+</div>
+
+<!-- ============ Cookie banner ============ -->
+<div class="cookie-banner" id="cookie-banner">
+  <p>Мы используем файлы cookie для аналитики и удобной работы сайта. Продолжая пользоваться сайтом, вы соглашаетесь с этим.</p>
+  <div class="cookie-actions">
+    <button class="btn btn-outline" id="cookie-settings">Только необходимые</button>
+    <button class="btn btn-primary" id="cookie-accept">Принять всё</button>
+  </div>
+</div>
+
+<!-- ============ Toast ============ -->
+<div class="toast" id="toast">
+  <div class="toast-title" id="toast-title">Заявка отправлена</div>
+  <p id="toast-text">Мы свяжемся с вами в ближайшее время.</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
