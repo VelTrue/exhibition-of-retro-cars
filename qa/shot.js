@@ -28,6 +28,7 @@ const BREAKPOINTS = [
     await page.evaluate(() => {
       document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
     });
+    await page.waitForTimeout(700);
     const outPath = path.join(__dirname, 'out', `${outName}-${bp.name}.png`);
     if (selector) {
       const el = await page.$(selector);
