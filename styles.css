@@ -286,6 +286,7 @@ h3 { font-size: clamp(19px, 2.2vw, 22px); font-weight: 600; }
   padding: 30px 26px; transition: transform 0.25s ease, border-color 0.25s ease;
 }
 .included-card:hover { transform: translateY(-4px); border-color: var(--gold-500); }
+.included-card .icon-medallion { margin-top: 8px; }
 .included-num { font-family: var(--font-mono); color: var(--gold-500); font-size: 13px; letter-spacing: 0.08em; }
 .included-card h3 { margin: 12px 0 10px; }
 .included-card p { color: var(--smoke-400); font-size: 15px; }
