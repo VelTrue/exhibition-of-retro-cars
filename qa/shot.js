@@ -25,6 +25,9 @@ const BREAKPOINTS = [
     await page.goto('http://localhost:4173/index.html', { waitUntil: 'networkidle' });
     const cookieBtn = await page.$('#cookie-accept');
     if (cookieBtn) { await cookieBtn.click(); await page.waitForTimeout(200); }
+    await page.evaluate(() => {
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+    });
     const outPath = path.join(__dirname, 'out', `${outName}-${bp.name}.png`);
     if (selector) {
       const el = await page.$(selector);
