@@ -116,6 +116,42 @@
     });
   });
 
+  /* ---------- Testimonial feature (dot-cycled quote) ---------- */
+  var testimonialQuote = document.getElementById("testimonial-quote");
+  var testimonialAuthor = document.getElementById("testimonial-author");
+  var testimonialDots = document.querySelectorAll("#testimonial-dots button");
+  var testimonialTimer = null;
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function showTestimonial(index) {
+    var dot = testimonialDots[index];
+    if (!dot || !testimonialQuote) return;
+    testimonialQuote.textContent = dot.getAttribute("data-quote");
+    testimonialAuthor.textContent = dot.getAttribute("data-author");
+    testimonialDots.forEach(function (d, i) {
+      d.classList.toggle("is-active", i === index);
+      d.setAttribute("aria-selected", String(i === index));
+    });
+  }
+
+  function scheduleTestimonialRotation() {
+    if (reducedMotion || testimonialDots.length < 2) return;
+    clearTimeout(testimonialTimer);
+    testimonialTimer = setTimeout(function () {
+      var current = Array.prototype.findIndex.call(testimonialDots, function (d) { return d.classList.contains("is-active"); });
+      showTestimonial((current + 1) % testimonialDots.length);
+      scheduleTestimonialRotation();
+    }, 7000);
+  }
+
+  testimonialDots.forEach(function (dot, index) {
+    dot.addEventListener("click", function () {
+      showTestimonial(index);
+      scheduleTestimonialRotation();
+    });
+  });
+  scheduleTestimonialRotation();
+
   /* ---------- FAQ accordion ---------- */
   document.querySelectorAll(".faq-item").forEach(function (item) {
     var q = item.querySelector(".faq-q");
