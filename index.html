@@ -8,10 +8,15 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23171B24%22/><text x=%2250%22 y=%2266%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23C9A961%22 font-family=%22Georgia,serif%22>З</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<div class="aurora" aria-hidden="true">
+  <div class="aurora-blob aurora-blob--a"></div>
+  <div class="aurora-blob aurora-blob--b"></div>
+</div>
 
 <!-- ============ Reusable SVG symbols (blueprint illustration language) ============ -->
 <svg width="0" height="0" style="position:absolute">
@@ -185,13 +190,13 @@
       <span class="mile-marker"><b>Миля 02</b><span class="of">/ 12 — Программа впечатлений</span></span>
       <h2>Что вас ждёт</h2>
     </div>
-    <div class="included-grid">
-      <div class="included-card reveal"><span class="included-num">01</span><span class="icon-medallion"><svg width="22" height="22"><use href="#icon-flag"/></svg></span><h3>Парад ретро-автомобилей</h3><p>Колонна из 30+ машин проезжает по центральной аллее в 15:00 каждый день.</p></div>
-      <div class="included-card reveal"><span class="included-num">02</span><span class="icon-medallion"><svg width="22" height="22"><use href="#icon-guide"/></svg></span><h3>Экспертные экскурсии</h3><p>Гид-историк проводит группы каждый час, рассказывает про каждую эпоху.</p></div>
-      <div class="included-card reveal"><span class="included-num">03</span><span class="icon-medallion"><svg width="22" height="22"><use href="#icon-wrench"/></svg></span><h3>Зона реставрации</h3><p>Мастера показывают вживую, как восстанавливают кузов и салон.</p></div>
-      <div class="included-card reveal"><span class="included-num">04</span><span class="icon-medallion"><svg width="22" height="22"><use href="#icon-kid"/></svg></span><h3>Детская программа</h3><p>Мини-автодром на педальных машинках, мастер-класс по раскраске моделек.</p></div>
-      <div class="included-card reveal"><span class="included-num">05</span><span class="icon-medallion"><svg width="22" height="22"><use href="#icon-tag"/></svg></span><h3>Рынок автостарины</h3><p>Запчасти, литература, значки, модели от частных продавцов.</p></div>
-      <div class="included-card reveal"><span class="included-num">06</span><span class="icon-medallion"><svg width="22" height="22"><use href="#icon-note"/></svg></span><h3>Живая музыка эпохи</h3><p>Джаз и рок-н-ролл 1950–60-х на летней сцене.</p></div>
+    <div class="included-list">
+      <div class="included-row reveal"><span class="included-num">01</span><span class="icon-medallion"><svg width="22" height="22"><use href="#icon-flag"/></svg></span><div class="included-text"><h3>Парад ретро-автомобилей</h3><p>Колонна из 30+ машин проезжает по центральной аллее в 15:00 каждый день.</p></div></div>
+      <div class="included-row reveal"><span class="included-num">02</span><span class="icon-medallion"><svg width="22" height="22"><use href="#icon-guide"/></svg></span><div class="included-text"><h3>Экспертные экскурсии</h3><p>Гид-историк проводит группы каждый час, рассказывает про каждую эпоху.</p></div></div>
+      <div class="included-row reveal"><span class="included-num">03</span><span class="icon-medallion"><svg width="22" height="22"><use href="#icon-wrench"/></svg></span><div class="included-text"><h3>Зона реставрации</h3><p>Мастера показывают вживую, как восстанавливают кузов и салон.</p></div></div>
+      <div class="included-row reveal"><span class="included-num">04</span><span class="icon-medallion"><svg width="22" height="22"><use href="#icon-kid"/></svg></span><div class="included-text"><h3>Детская программа</h3><p>Мини-автодром на педальных машинках, мастер-класс по раскраске моделек.</p></div></div>
+      <div class="included-row reveal"><span class="included-num">05</span><span class="icon-medallion"><svg width="22" height="22"><use href="#icon-tag"/></svg></span><div class="included-text"><h3>Рынок автостарины</h3><p>Запчасти, литература, значки, модели от частных продавцов.</p></div></div>
+      <div class="included-row reveal"><span class="included-num">06</span><span class="icon-medallion"><svg width="22" height="22"><use href="#icon-note"/></svg></span><div class="included-text"><h3>Живая музыка эпохи</h3><p>Джаз и рок-н-ролл 1950–60-х на летней сцене.</p></div></div>
     </div>
   </div>
 </section>
@@ -494,18 +499,19 @@
       <h2>Что говорят те, кто уже был</h2>
     </div>
 
-    <div class="testimonial-grid">
-      <div class="testimonial-card reveal">
-        <p class="testimonial-quote">«Привёл сына — он час не мог оторваться от Победы, точно такой же, как у деда».</p>
-        <div class="testimonial-author">Игорь, 47 лет · Москва</div>
-      </div>
-      <div class="testimonial-card reveal">
-        <p class="testimonial-quote">«Впервые попала на такую выставку — не ожидала, что можно так близко и так долго разговаривать с владельцами».</p>
-        <div class="testimonial-author">Марина, 34 года · Химки</div>
-      </div>
-      <div class="testimonial-card reveal">
-        <p class="testimonial-quote">«Приезжаю третий год подряд. Парад по аллее в 15:00 — то, ради чего стоит успеть к этому времени».</p>
-        <div class="testimonial-author">Сергей, 58 лет · Москва</div>
+    <div class="testimonial-feature reveal" id="testimonial-feature">
+      <p class="testimonial-quote" id="testimonial-quote">Привёл сына — он час не мог оторваться от Победы, точно такой же, как у деда.</p>
+      <div class="testimonial-author" id="testimonial-author">Игорь, 47 лет · Москва</div>
+      <div class="testimonial-dots" id="testimonial-dots" role="tablist" aria-label="Другие отзывы">
+        <button type="button" class="is-active" data-index="0" aria-label="Отзыв 1" aria-selected="true"
+          data-quote="Привёл сына — он час не мог оторваться от Победы, точно такой же, как у деда."
+          data-author="Игорь, 47 лет · Москва"></button>
+        <button type="button" data-index="1" aria-label="Отзыв 2" aria-selected="false"
+          data-quote="Впервые попала на такую выставку — не ожидала, что можно так близко и так долго разговаривать с владельцами."
+          data-author="Марина, 34 года · Химки"></button>
+        <button type="button" data-index="2" aria-label="Отзыв 3" aria-selected="false"
+          data-quote="Приезжаю третий год подряд. Парад по аллее в 15:00 — то, ради чего стоит успеть к этому времени."
+          data-author="Сергей, 58 лет · Москва"></button>
       </div>
     </div>
 
@@ -530,21 +536,21 @@
       <p class="lede">Ваш бренд — рядом с автомобилями, которые люди фотографируют, обсуждают и показывают друзьям. В 2025 году выставку посетили 6 400 человек, публикации собрали более 40 000 просмотров в соцсетях.</p>
     </div>
 
-    <div class="partner-grid">
-      <div class="partner-card reveal">
+    <div class="partner-list">
+      <div class="partner-row reveal">
         <span class="partner-tier">Бронза</span>
-        <div class="partner-price">от 30 000 ₽</div>
-        <ul><li>Логотип на сайте и афише</li><li>Упоминание в анонсе на площадке</li></ul>
+        <span class="partner-price">от 30 000 ₽</span>
+        <p class="partner-benefits">Логотип на сайте и афише, упоминание в анонсе на площадке.</p>
       </div>
-      <div class="partner-card reveal">
+      <div class="partner-row reveal">
         <span class="partner-tier">Серебро</span>
-        <div class="partner-price">от 80 000 ₽</div>
-        <ul><li>Всё из пакета «Бронза»</li><li>Упоминание в рассылке и соцсетях</li><li>Баннер на территории выставки</li></ul>
+        <span class="partner-price">от 80 000 ₽</span>
+        <p class="partner-benefits">Всё из пакета «Бронза», упоминание в рассылке и соцсетях, баннер на территории выставки.</p>
       </div>
-      <div class="partner-card is-gold reveal">
+      <div class="partner-row is-gold reveal">
         <span class="partner-tier">Золото</span>
-        <div class="partner-price">по запросу</div>
-        <ul><li>Всё из пакета «Серебро»</li><li>Брендированная зона на территории</li><li>Интеграция в программу дня</li></ul>
+        <span class="partner-price">по запросу</span>
+        <p class="partner-benefits">Всё из пакета «Серебро», брендированная зона на территории, интеграция в программу дня.</p>
       </div>
     </div>
 
