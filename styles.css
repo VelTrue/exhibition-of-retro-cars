@@ -440,8 +440,10 @@ h3 { font-size: clamp(19px, 2.2vw, 22px); font-weight: 600; }
 .contact-list dd { font-size: 17px; margin: 4px 0 0; }
 .contact-list dd a:hover { color: var(--gold-500); }
 
+#contacts { background: var(--navy-950); }
+
 /* ---------- Footer ---------- */
-.site-footer { padding: 64px 0 36px; border-top: 1px solid var(--line-gold); }
+.site-footer { padding: 64px 0 36px; border-top: 1px solid var(--line-gold); background: var(--navy-950); }
 .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 44px; }
 .footer-brand p { color: var(--smoke-400); font-size: 14px; margin-top: 12px; max-width: 32ch; }
 .footer-col h4 { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--smoke-400); margin-bottom: 16px; }
