@@ -294,7 +294,7 @@ h3 { font-size: clamp(19px, 2.2vw, 22px); font-weight: 600; }
 /* ---------- Schedule ---------- */
 .tabs { display: inline-flex; gap: 4px; background: var(--navy-800); border: 1px solid var(--line-gold); border-radius: 100px; padding: 4px; margin-bottom: 40px; }
 .tab-btn { padding: 10px 22px; border-radius: 100px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--smoke-400); transition: background 0.2s ease, color 0.2s ease; }
-.tab-btn.is-active { background: var(--gold-500); color: var(--navy-950); }
+.tab-btn.is-active { background: var(--gold-500); color: var(--navy-950); box-shadow: var(--glow-gold); }
 .tab-panel { display: none; }
 .tab-panel.is-active { display: block; }
 
