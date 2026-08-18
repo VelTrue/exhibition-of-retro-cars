@@ -416,6 +416,13 @@ h3 { font-size: clamp(19px, 2.2vw, 22px); font-weight: 600; }
 
 /* ---------- Newsletter ---------- */
 .newsletter-box { display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; background: var(--navy-800); border: 1px solid var(--line-gold); border-radius: var(--radius-md); padding: 44px; }
+.newsletter-box { background: var(--gold-gradient); border: none; }
+.newsletter-box .mile-marker b, .newsletter-box h2 { color: var(--navy-950); }
+.newsletter-box .mile-marker .of { color: rgba(14,17,22,0.65); }
+.newsletter-box .lede { color: rgba(14,17,22,0.72); }
+.newsletter-box .field-input { background: rgba(14,17,22,0.9); border-color: rgba(14,17,22,0.3); color: var(--cream-100); }
+.newsletter-box .btn-primary { background: var(--navy-950); color: var(--gold-300); box-shadow: 0 8px 24px rgba(14,17,22,0.35); }
+.newsletter-box .btn-primary:hover { background: var(--navy-800); }
 .newsletter-copy { max-width: 460px; }
 .newsletter-form { display: flex; gap: 12px; flex: 1; min-width: 280px; }
 .field-input { flex: 1; background: var(--navy-900); border: 1px solid var(--line-gold); border-radius: var(--radius-sm); padding: 0 16px; height: 48px; color: var(--cream-100); }
