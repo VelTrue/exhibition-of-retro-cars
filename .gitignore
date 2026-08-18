@@ -1,2 +1,4 @@
 .continue/
 .mcp.json
+node_modules/
+qa/out/
