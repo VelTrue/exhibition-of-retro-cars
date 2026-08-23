@@ -150,6 +150,18 @@
       scheduleTestimonialRotation();
     });
   });
+
+  function stepTestimonial(delta) {
+    var current = Array.prototype.findIndex.call(testimonialDots, function (d) { return d.classList.contains("is-active"); });
+    var next = (current + delta + testimonialDots.length) % testimonialDots.length;
+    showTestimonial(next);
+    scheduleTestimonialRotation();
+  }
+  var testimonialPrev = document.getElementById("testimonial-prev");
+  var testimonialNext = document.getElementById("testimonial-next");
+  if (testimonialPrev) testimonialPrev.addEventListener("click", function () { stepTestimonial(-1); });
+  if (testimonialNext) testimonialNext.addEventListener("click", function () { stepTestimonial(1); });
+
   scheduleTestimonialRotation();
 
   /* ---------- FAQ accordion ---------- */
@@ -206,6 +218,14 @@
       document.querySelector("#modal-exhibit .mile-marker b").textContent = meta[0] || "";
       document.querySelector("#modal-exhibit .mile-marker .of").textContent = "· " + (meta[1] || "");
       document.getElementById("modal-exhibit-story").textContent = card.getAttribute("data-story");
+      var detailsList = document.getElementById("modal-exhibit-details");
+      detailsList.innerHTML = "";
+      var details = (card.getAttribute("data-details") || "").split("|").filter(Boolean);
+      details.forEach(function (detail) {
+        var li = document.createElement("li");
+        li.textContent = detail;
+        detailsList.appendChild(li);
+      });
       var imgSrc = card.getAttribute("data-img");
       var modalImg = document.getElementById("modal-exhibit-art");
       modalImg.src = imgSrc;
