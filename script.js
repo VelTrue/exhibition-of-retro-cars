@@ -191,7 +191,7 @@
     lastFocused = document.activeElement;
     modal.classList.add("is-open");
     document.body.style.overflow = "hidden";
-    var focusable = modal.querySelector("input, button, select, textarea");
+    var focusable = modal.querySelector("input, select, textarea, button:not(.modal-close)");
     if (focusable) focusable.focus();
   }
   function closeModal(modal) {
